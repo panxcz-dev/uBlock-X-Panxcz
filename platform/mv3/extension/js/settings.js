@@ -79,6 +79,64 @@ function renderWidgets() {
 
 /******************************************************************************/
 
+function formatPauseTime(until) {
+    return new Date(until).toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+    });
+}
+
+function pauseStatusText(state) {
+    const remaining = Math.max(
+        1,
+        Math.ceil((state.until - Date.now()) / 60000)
+    );
+    return `${i18n.getMessage('pauseStatusUntil')} ${formatPauseTime(state.until)} (${remaining} ${i18n.getMessage('pauseStatusLeft')})`;
+}
+
+function renderPauseManagement(states) {
+    const globalState = states.find(a => a.isGlobal === true);
+    dom.text('#globalPauseStatus',
+        globalState ? pauseStatusText(globalState) : ''
+    );
+    dom.cl.toggle('#pauseManagement', 'globalPaused', globalState !== undefined);
+
+    const list = qs$('#pausedSites');
+    if ( list === null ) { return; }
+    dom.empty(list);
+    const sites = states.filter(a => a.isGlobal !== true);
+    if ( sites.length === 0 ) {
+        const empty = document.createElement('div');
+        empty.className = 'pausedSiteEmpty';
+        empty.textContent = i18n.getMessage('noPausedSites');
+        list.append(empty);
+        return;
+    }
+    for ( const state of sites ) {
+        const row = document.createElement('div');
+        row.className = 'pausedSite';
+        const hostname = document.createElement('span');
+        hostname.className = 'pausedSiteHostname';
+        hostname.textContent = state.hostname;
+        const status = document.createElement('span');
+        status.className = 'pausedSiteStatus';
+        status.textContent = pauseStatusText(state);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.hostname = state.hostname;
+        button.textContent = i18n.getMessage('pauseSiteResume');
+        row.append(hostname, status, button);
+        list.append(row);
+    }
+}
+
+async function refreshPauseManagement() {
+    const states = await sendMessage({ what: 'getPauseStates' });
+    renderPauseManagement(Array.isArray(states) ? states : []);
+}
+
+/******************************************************************************/
+
 function renderDefaultMode() {
     const defaultLevel = self.cachedRulesetData.defaultFilteringMode;
     if ( defaultLevel !== 0 ) {
@@ -140,7 +198,7 @@ async function backupSettings() {
     const json = JSON.stringify(data, null, 2)  + '\n';
     const a = document.createElement('a');
     a.href = `data:text/plain;charset=utf-8,${encodeURIComponent(json)}`;
-    dom.attr(a, 'download', 'my-ubol-settings.json');
+    dom.attr(a, 'download', 'uBlock-X-Panxcz-settings.json');
     dom.attr(a, 'type', 'application/json');
     a.click();
 }
@@ -239,6 +297,34 @@ dom.on('section[data-pane="settings"] button:has([data-i18n="resetToDefaultButto
     resetSettings();
 });
 
+dom.on('#pauseManagement', 'click', 'button[data-global-minutes]', async ev => {
+    const button = ev.target.closest('button[data-global-minutes]');
+    if ( button === null ) { return; }
+    const minutes = parseInt(button.dataset.globalMinutes, 10);
+    if ( Number.isFinite(minutes) === false ) { return; }
+    await sendMessage({
+        what: 'pauseFiltering',
+        hostname: 'all-urls',
+        minutes,
+    });
+    refreshPauseManagement();
+});
+
+dom.on('#resumeAllSites', 'click', async ( ) => {
+    await sendMessage({ what: 'resumeAllPauses' });
+    refreshPauseManagement();
+});
+
+dom.on('#pausedSites', 'click', 'button[data-hostname]', async ev => {
+    const button = ev.target.closest('button[data-hostname]');
+    if ( button === null ) { return; }
+    await sendMessage({
+        what: 'resumeFiltering',
+        hostname: button.dataset.hostname,
+    });
+    refreshPauseManagement();
+});
+
 /******************************************************************************/
 
 function listen() {
@@ -249,6 +335,9 @@ function listen() {
 listen.onmessage = ev => {
     const message = ev.data;
     if ( message instanceof Object === false ) { return; }
+    if ( message.panxczPause !== undefined ) {
+        refreshPauseManagement();
+    }
     const local = self.cachedRulesetData;
     let render = false;
     let renderLists = false;
@@ -342,11 +431,13 @@ sendMessage({
     try {
         renderAdminRules();
         renderWidgets();
+        refreshPauseManagement();
     } catch(reason) {
         console.error(reason);
     } finally {
         dom.cl.remove(dom.body, 'loading');
     }
+    self.setInterval(refreshPauseManagement, 30000);
     listen();
 }).catch(reason => {
     console.error(reason);

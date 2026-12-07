@@ -4,9 +4,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="dark" />
 <link rel="stylesheet" href="css/default.css">
 <link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/panxcz-theme.css">
 <link rel="stylesheet" href="css/fa-icons.css">
 <link rel="stylesheet" href="css/filtering-mode.css">
 <link rel="stylesheet" href="css/popup.css">
@@ -27,6 +28,25 @@
     </div>
     <!-- -------- -->
     <div id="filteringModeText" class="needData"><label data-i18n="popupFilteringModeLabel">_</label><br><span>_</span><span></span></div>
+    <!-- -------- -->
+    <div id="pauseBlocking" class="pauseBlocking needData">
+        <label data-i18n="pauseBlockingLabel">Pause blocking</label>
+        <div class="pauseButtons">
+            <button type="button" data-minutes="15" data-i18n="pause15Button">15 min</button>
+            <button type="button" data-minutes="30" data-i18n="pause30Button">30 min</button>
+            <button type="button" data-minutes="60" data-i18n="pause60Button">60 min</button>
+            <button type="button" id="resumeBlocking" data-i18n="resumeBlocking">Resume</button>
+        </div>
+        <div id="pauseStatus"></div>
+    </div>
+    <!-- -------- -->
+    <div id="siteSwitches" class="needData">
+        <label data-i18n="siteSwitchesLabel">Per-site switches</label>
+        <div class="switchButtons">
+            <button type="button" data-switch="media" data-i18n="blockMediaLabel">Block media</button>
+            <button type="button" data-switch="fonts" data-i18n="blockRemoteFontsLabel">Block remote fonts</button>
+        </div>
+    </div>
     <!-- -------- -->
     <div class="toolMenu localTools needHTTP">
         <label data-i18n="popupLocalToolsLabel"></label>

@@ -1,4 +1,4 @@
-uBO Lite (uBOL) là trình chặn nội dung dựa trên MV3.
+uBlock X Panxcz (uBOL) là trình chặn nội dung dựa trên MV3.
 
 Bộ quy tắc mặc định tương tự bộ lọc của uBlock Origin:
 

@@ -1,4 +1,4 @@
-uBO Lite (uBOL) on MV3-l põhinev sisutõkestaja.
+uBlock X Panxcz (uBOL) on MV3-l põhinev sisutõkestaja.
 
 Tavaline reeglitekogum vastab uBlock Origini tavalisele filtritekogumile:
 

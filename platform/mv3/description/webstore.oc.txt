@@ -1,4 +1,4 @@
-uBO Lite (uBOL) es un blocaire de contengut basat sus MV3.
+uBlock X Panxcz (uBOL) es un blocaire de contengut basat sus MV3.
 
 Lo jòc de règlas per defaut correspond al jòc de filtres per defaut d'uBlock Origin:
 

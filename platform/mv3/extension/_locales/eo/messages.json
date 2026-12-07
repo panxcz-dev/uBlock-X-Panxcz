@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "uBlock Origin Lite",
+    "message": "uBlock X Panxcz",
     "description": "extension name."
   },
   "extShortDesc": {
@@ -12,8 +12,8 @@
     "description": "Appears aside each filter list in the _3rd-party filters_ pane"
   },
   "dashboardName": {
-    "message": "uBO Lite — Panelo",
-    "description": "English: uBO Lite — Dashboard"
+    "message": "uBlock X Panxcz — Panelo",
+    "description": "English: uBlock X Panxcz — Dashboard"
   },
   "settingsPageName": {
     "message": "Agordoj",
@@ -108,7 +108,7 @@
     "description": "Placeholder text which describes the purpose of the textarea widget"
   },
   "customListImportUserScriptsInfo": {
-    "message": "Por apliki ornamajn aŭ skriptetajn filtrilojn de importitaj listoj, vi devas permesi al uBO Lite ruli uzantajn skriptojn.",
+    "message": "Por apliki ornamajn aŭ skriptetajn filtrilojn de importitaj listoj, vi devas permesi al uBlock X Panxcz ruli uzantajn skriptojn.",
     "description": "A notice to inform user that the enforcement of some filters requires permission to execute 'user scripts'"
   },
   "customFiltersImportExportLabel": {
@@ -120,7 +120,7 @@
     "description": "Placeholder text which describes the purpose of the textarea widget"
   },
   "userScriptsInfo": {
-    "message": "Malfermu la eldonaĵan paĝon de la retumilo (<code>chrome://extensions</code> en Chrome aŭ <code>about:addons</code> en Firefox), tiam malfermu detalojn de uBO Lite, kaj ŝaltu <b>Permesi uzantajn skriptojn</b> (ankaŭ konata kiel \"nekontrolitaj skriptoj\").",
+    "message": "Malfermu la eldonaĵan paĝon de la retumilo (<code>chrome://extensions</code> en Chrome aŭ <code>about:addons</code> en Firefox), tiam malfermu detalojn de uBlock X Panxcz, kaj ŝaltu <b>Permesi uzantajn skriptojn</b> (ankaŭ konata kiel \"nekontrolitaj skriptoj\").",
     "description": "A notice to inform user on how to enable 'user scripts' permission"
   },
   "aboutChangelog": {
@@ -192,7 +192,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option3": {
-    "message": "Detektas uBO Lite",
+    "message": "Detektas uBlock X Panxcz",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option4": {
@@ -200,7 +200,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option5": {
-    "message": "Misfunkcias, se uBO Lite estas ŝaltita",
+    "message": "Misfunkcias, se uBlock X Panxcz estas ŝaltita",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option6": {
@@ -296,7 +296,7 @@
     "description": "Header for filter-creation section in the dashboard"
   },
   "sandboxEditorUserScriptsInfo": {
-    "message": "Por apliki ornamajn aŭ skriptetajn filtrilojn de la provejo, vi devas permesi al uBO Lite ruli uzantajn skriptojn.",
+    "message": "Por apliki ornamajn aŭ skriptetajn filtrilojn de la provejo, vi devas permesi al uBlock X Panxcz ruli uzantajn skriptojn.",
     "description": "A notice to inform user that the enforcement of some filters requires permission to execute 'user scripts'"
   },
   "developerModeLabel": {
@@ -328,7 +328,7 @@
     "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
-    "message": "uBO Lite blokas la ŝargadon de la sekva paĝo:",
+    "message": "uBlock X Panxcz blokas la ŝargadon de la sekva paĝo:",
     "description": "Sentence used in the strict-blocked page"
   },
   "strictblockReasonSentence1": {

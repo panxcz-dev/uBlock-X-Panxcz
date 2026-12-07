@@ -95,6 +95,12 @@ async function commitFilteringMode() {
         hostname: targetHostname,
         level: afterLevel,
     });
+    if ( typeof actualLevel === 'number' ) {
+        popupPanelData.level = actualLevel;
+    }
+    if ( popupPanelData.pause instanceof Object ) {
+        renderPauseState(undefined);
+    }
     if ( actualLevel !== afterLevel ) {
         setFilteringMode(actualLevel);
     }
@@ -109,6 +115,150 @@ async function commitFilteringMode() {
         }, 437);
     }
 }
+
+/******************************************************************************/
+
+let pauseTicker;
+let pauseRefreshPending = false;
+
+async function refreshAfterPauseExpiry() {
+    if ( pauseRefreshPending ) { return; }
+    pauseRefreshPending = true;
+    await sendMessage({
+        what: 'getPauseState',
+        hostname: tabURL.hostname,
+    });
+    const level = await sendMessage({
+        what: 'getFilteringMode',
+        hostname: tabURL.hostname,
+    });
+    if ( typeof level === 'number' ) {
+        popupPanelData.level = level;
+        setFilteringMode(level);
+    }
+    renderPauseState(undefined);
+    pauseRefreshPending = false;
+}
+
+function updatePauseStatus() {
+    const pause = popupPanelData.pause;
+    if ( pause instanceof Object === false || pause.until <= Date.now() ) {
+        dom.cl.remove('#pauseBlocking', 'paused');
+        dom.text('#pauseStatus', '');
+        if ( pauseTicker !== undefined ) {
+            self.clearInterval(pauseTicker);
+            pauseTicker = undefined;
+        }
+        if ( pause instanceof Object ) {
+            refreshAfterPauseExpiry();
+        }
+        return;
+    }
+    const remaining = Math.max(
+        1,
+        Math.ceil((pause.until - Date.now()) / 60000)
+    );
+    const until = new Date(pause.until).toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+    });
+    dom.text(
+        '#pauseStatus',
+        `${i18n$('pauseStatusUntil')} ${until} (${remaining} ${i18n$('pauseStatusLeft')})`
+    );
+}
+
+function renderPauseState(pause) {
+    popupPanelData.pause = pause;
+    if ( pauseTicker !== undefined ) {
+        self.clearInterval(pauseTicker);
+        pauseTicker = undefined;
+    }
+    const panel = qs$('#pauseBlocking');
+    if ( panel === null ) { return; }
+    const active = pause instanceof Object && pause.until > Date.now();
+    dom.cl.toggle(panel, 'paused', active);
+    dom.cl.toggle(panel, 'unavailable',
+        active === false && popupPanelData.level === 0
+    );
+    if ( active ) {
+        updatePauseStatus();
+        pauseTicker = self.setInterval(updatePauseStatus, 1000);
+    } else {
+        dom.text('#pauseStatus', '');
+    }
+}
+
+async function pauseBlocking(minutes) {
+    if ( tabURL.hostname === '' ) { return; }
+    dom.cl.add(dom.body, 'busy');
+    const state = await sendMessage({
+        what: 'pauseFiltering',
+        hostname: tabURL.hostname,
+        minutes,
+    });
+    dom.cl.remove(dom.body, 'busy');
+    if ( state instanceof Object === false ) { return; }
+    popupPanelData.level = 0;
+    setFilteringMode(0);
+    renderPauseState(state);
+    if ( popupPanelData.autoReload ) {
+        browser.tabs.reload(currentTab.id);
+    }
+}
+
+async function resumeBlocking() {
+    if ( tabURL.hostname === '' ) { return; }
+    dom.cl.add(dom.body, 'busy');
+    const response = await sendMessage({
+        what: 'resumeFiltering',
+        hostname: tabURL.hostname,
+    });
+    dom.cl.remove(dom.body, 'busy');
+    renderPauseState(undefined);
+    if ( response instanceof Object && typeof response.level === 'number' ) {
+        popupPanelData.level = response.level;
+        setFilteringMode(response.level);
+    }
+    if ( popupPanelData.autoReload ) {
+        browser.tabs.reload(currentTab.id);
+    }
+}
+
+/******************************************************************************/
+
+function renderSiteSwitches(switches) {
+    const panel = qs$('#siteSwitches');
+    if ( panel === null ) { return; }
+    const state = switches instanceof Object ? switches : {};
+    for ( const button of panel.querySelectorAll('button[data-switch]') ) {
+        const key = button.dataset.switch;
+        dom.cl.toggle(button, 'active', state[key] === true);
+        dom.attr(button, 'aria-pressed', state[key] === true ? 'true' : 'false');
+    }
+}
+
+async function toggleSiteSwitch(key, button) {
+    if ( tabURL.hostname === '' ) { return; }
+    const enabled = dom.cl.has(button, 'active') !== true;
+    dom.cl.toggle(button, 'active', enabled);
+    dom.attr(button, 'aria-pressed', enabled ? 'true' : 'false');
+    const switches = await sendMessage({
+        what: 'setSiteSwitch',
+        hostname: tabURL.hostname,
+        key,
+        enabled,
+    });
+    if ( switches instanceof Object ) {
+        popupPanelData.switches = switches;
+        renderSiteSwitches(switches);
+    }
+    if ( popupPanelData.autoReload ) {
+        browser.tabs.reload(currentTab.id);
+    }
+}
+
+/******************************************************************************/
 
 {
     let mx0 = 0;
@@ -190,6 +340,29 @@ dom.on(
         setFilteringMode(level, true);
     }
 );
+
+/******************************************************************************/
+
+dom.on('#pauseBlocking', 'click', 'button[data-minutes]', ev => {
+    if ( ev.isTrusted !== true ) { return; }
+    const button = ev.target.closest('button[data-minutes]');
+    if ( button === null ) { return; }
+    const minutes = parseInt(button.dataset.minutes, 10);
+    if ( Number.isFinite(minutes) === false ) { return; }
+    pauseBlocking(minutes);
+});
+
+dom.on('#resumeBlocking', 'click', ev => {
+    if ( ev.isTrusted !== true ) { return; }
+    resumeBlocking();
+});
+
+dom.on('#siteSwitches', 'click', 'button[data-switch]', ev => {
+    if ( ev.isTrusted !== true ) { return; }
+    const button = ev.target.closest('button[data-switch]');
+    if ( button === null ) { return; }
+    toggleSiteSwitch(button.dataset.switch, button);
+});
 
 if ( dom.cl.has(dom.html, 'mobile') === false ) {
     dom.on('.filteringModeSlider',
@@ -328,6 +501,8 @@ async function init() {
     renderAdminRules();
 
     setFilteringMode(popupPanelData.level);
+    renderPauseState(popupPanelData.pause);
+    renderSiteSwitches(popupPanelData.switches);
 
     dom.text('#hostname', punycode.toUnicode(tabURL.hostname));
 

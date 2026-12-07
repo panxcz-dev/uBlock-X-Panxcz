@@ -185,7 +185,7 @@
   },
   {
     "id": "ubol-tests",
-    "name": "uBO Lite Test Filters",
+    "name": "uBlock X Panxcz Test Filters",
     "enabled": false,
     "trusted": true,
     "urls": [

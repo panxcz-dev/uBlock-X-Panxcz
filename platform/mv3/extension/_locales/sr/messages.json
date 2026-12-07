@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "uBlock Origin Lite",
+    "message": "uBlock X Panxcz",
     "description": "extension name."
   },
   "extShortDesc": {
@@ -12,8 +12,8 @@
     "description": "Appears aside each filter list in the _3rd-party filters_ pane"
   },
   "dashboardName": {
-    "message": "uBO Lite — Контролна табла",
-    "description": "English: uBO Lite — Dashboard"
+    "message": "uBlock X Panxcz — Контролна табла",
+    "description": "English: uBlock X Panxcz — Dashboard"
   },
   "settingsPageName": {
     "message": "Подешавања",
@@ -108,7 +108,7 @@
     "description": "Placeholder text which describes the purpose of the textarea widget"
   },
   "customListImportUserScriptsInfo": {
-    "message": "За примену козметичких или скриптлет филтера из увезених листа, морате дати дозволу програму uBO Lite за покретање корисничких скрипти.",
+    "message": "За примену козметичких или скриптлет филтера из увезених листа, морате дати дозволу програму uBlock X Panxcz за покретање корисничких скрипти.",
     "description": "A notice to inform user that the enforcement of some filters requires permission to execute 'user scripts'"
   },
   "customFiltersImportExportLabel": {
@@ -120,7 +120,7 @@
     "description": "Placeholder text which describes the purpose of the textarea widget"
   },
   "userScriptsInfo": {
-    "message": "Отворите страницу проширења (<code>chrome://extensions</code> у Chrome или <code>about:addons</code> у Firefox прегледачу), отворите детаље о <b>uBO Lite</b> и укључите <b>Дозволи корисничке скрипте</b> (такође познате као „неверификоване скрипте трећих страна”).",
+    "message": "Отворите страницу проширења (<code>chrome://extensions</code> у Chrome или <code>about:addons</code> у Firefox прегледачу), отворите детаље о <b>uBlock X Panxcz</b> и укључите <b>Дозволи корисничке скрипте</b> (такође познате као „неверификоване скрипте трећих страна”).",
     "description": "A notice to inform user on how to enable 'user scripts' permission"
   },
   "aboutChangelog": {
@@ -192,7 +192,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option3": {
-    "message": "Детектује uBO Lite",
+    "message": "Детектује uBlock X Panxcz",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option4": {
@@ -200,7 +200,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option5": {
-    "message": "Кварови када је uBO Lite омогућен",
+    "message": "Кварови када је uBlock X Panxcz омогућен",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option6": {
@@ -296,7 +296,7 @@
     "description": "Header for filter-creation section in the dashboard"
   },
   "sandboxEditorUserScriptsInfo": {
-    "message": "За примену козметичких или скриптлет филтера из изолованог окружења, морате дати дозволу програм uBO Lite за покретање корисничких скрипти.",
+    "message": "За примену козметичких или скриптлет филтера из изолованог окружења, морате дати дозволу програм uBlock X Panxcz за покретање корисничких скрипти.",
     "description": "A notice to inform user that the enforcement of some filters requires permission to execute 'user scripts'"
   },
   "developerModeLabel": {
@@ -328,7 +328,7 @@
     "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
-    "message": "uBO Lite је спречио учитавање следеће странице:",
+    "message": "uBlock X Panxcz је спречио учитавање следеће странице:",
     "description": "Sentence used in the strict-blocked page"
   },
   "strictblockReasonSentence1": {

@@ -181,10 +181,14 @@ tmp_manifest=$(mktemp)
 chmod '=rw' "$tmp_manifest"
 if [ -z "$TAGNAME" ]; then
     TAGNAME="$(jq -r .version "$UBOL_DIR"/manifest.json)"
-    # Enable DNR rule debugging
-    jq '.permissions += ["declarativeNetRequestFeedback"]' \
-        "$UBOL_DIR/manifest.json" > "$tmp_manifest" \
-        && mv "$tmp_manifest" "$UBOL_DIR/manifest.json"
+    # Enable DNR rule debugging only for explicit development builds.
+    # The released/unpacked build should not carry permissions it does not
+    # need for normal content blocking.
+    if [ "${UBO_DEV:-}" = "1" ]; then
+        jq '.permissions += ["declarativeNetRequestFeedback"]' \
+            "$UBOL_DIR/manifest.json" > "$tmp_manifest" \
+            && mv "$tmp_manifest" "$UBOL_DIR/manifest.json"
+    fi
     # Use a different extension id than the official one
     if [ "$PLATFORM" = "firefox" ]; then
         jq '.browser_specific_settings.gecko.id = "uBOLite.dev@raymondhill.net"' "$UBOL_DIR/manifest.json"  > "$tmp_manifest" \

@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "uBlock Origin Lite",
+    "message": "uBlock X Panxcz",
     "description": "extension name."
   },
   "extShortDesc": {
@@ -12,8 +12,8 @@
     "description": "Appears aside each filter list in the _3rd-party filters_ pane"
   },
   "dashboardName": {
-    "message": "uBO Lite — İdarəetmə paneli",
-    "description": "English: uBO Lite — Dashboard"
+    "message": "uBlock X Panxcz — İdarəetmə paneli",
+    "description": "English: uBlock X Panxcz — Dashboard"
   },
   "settingsPageName": {
     "message": "Tənzimləmələr",
@@ -108,7 +108,7 @@
     "description": "Placeholder text which describes the purpose of the textarea widget"
   },
   "customListImportUserScriptsInfo": {
-    "message": "İdxal olunmuş siyahılardan kosmetik və ya skriptlet filtrlərini tətbiq etmək üçün uBO Lite-a istifadəçi skriptlərini icra etmək icazəsi verəsiniz.",
+    "message": "İdxal olunmuş siyahılardan kosmetik və ya skriptlet filtrlərini tətbiq etmək üçün uBlock X Panxcz-a istifadəçi skriptlərini icra etmək icazəsi verəsiniz.",
     "description": "A notice to inform user that the enforcement of some filters requires permission to execute 'user scripts'"
   },
   "customFiltersImportExportLabel": {
@@ -120,7 +120,7 @@
     "description": "Placeholder text which describes the purpose of the textarea widget"
   },
   "userScriptsInfo": {
-    "message": "Brauzerinizin genişləndirmələr səhifəsini açın (Chrome-da <code>chrome://extensions</code> və ya Firefox-da <code>about:addons</code>), <b>uBO Lite</b> bölməsinin təfərrüatlarını açın və <b>İstifadəçi skriptlərinə icazə ver</b> seçimini aktivləşdirin (bu seçim “təsdiqlənməmiş üçüncü tərəf skriptləri” kimi də adlandırılır).",
+    "message": "Brauzerinizin genişləndirmələr səhifəsini açın (Chrome-da <code>chrome://extensions</code> və ya Firefox-da <code>about:addons</code>), <b>uBlock X Panxcz</b> bölməsinin təfərrüatlarını açın və <b>İstifadəçi skriptlərinə icazə ver</b> seçimini aktivləşdirin (bu seçim “təsdiqlənməmiş üçüncü tərəf skriptləri” kimi də adlandırılır).",
     "description": "A notice to inform user on how to enable 'user scripts' permission"
   },
   "aboutChangelog": {
@@ -192,7 +192,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option3": {
-    "message": "uBO Lite-ı aşkarlayır",
+    "message": "uBlock X Panxcz-ı aşkarlayır",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option4": {
@@ -200,7 +200,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option5": {
-    "message": "uBO Lite aktiv olduqda düzgün işləmir",
+    "message": "uBlock X Panxcz aktiv olduqda düzgün işləmir",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option6": {
@@ -296,7 +296,7 @@
     "description": "Header for filter-creation section in the dashboard"
   },
   "sandboxEditorUserScriptsInfo": {
-    "message": "Sandbox-dan kosmetik və ya skriptlet filtrlərini tətbiq etmək üçün uBO Lite-a istifadəçi skriptlərini icra etmək icazəsi verəsiniz.",
+    "message": "Sandbox-dan kosmetik və ya skriptlet filtrlərini tətbiq etmək üçün uBlock X Panxcz-a istifadəçi skriptlərini icra etmək icazəsi verəsiniz.",
     "description": "A notice to inform user that the enforcement of some filters requires permission to execute 'user scripts'"
   },
   "developerModeLabel": {
@@ -328,7 +328,7 @@
     "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
-    "message": "uBO Lite aşağıdakı səhifənin yüklənməsinin qarşısını aldı:",
+    "message": "uBlock X Panxcz aşağıdakı səhifənin yüklənməsinin qarşısını aldı:",
     "description": "Sentence used in the strict-blocked page"
   },
   "strictblockReasonSentence1": {

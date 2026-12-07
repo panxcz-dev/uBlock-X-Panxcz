@@ -1,4 +1,4 @@
-uBO Lite (uBOL) ni kizuizi cha maudhui chenye msingi wa MV3.
+uBlock X Panxcz (uBOL) ni kizuizi cha maudhui chenye msingi wa MV3.
 
 Seti chaguo-msingi ya sheria inalingana na seti chaguo-msingi ya vichujio ya uBlock Origin:
 

@@ -1,4 +1,4 @@
-uBO Lite (uBOL) è un sistema di blocco dei contenuti basato su MV3.
+uBlock X Panxcz (uBOL) è un sistema di blocco dei contenuti basato su MV3.
 
 L'insieme di regole predefinito corrisponde all'insieme di filtri predefinito di uBlock Origin:
 

@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "uBlock Origin Lite",
+    "message": "uBlock X Panxcz",
     "description": "extension name."
   },
   "extShortDesc": {
@@ -12,8 +12,8 @@
     "description": "Appears aside each filter list in the _3rd-party filters_ pane"
   },
   "dashboardName": {
-    "message": "uBO Lite — Töölaud",
-    "description": "English: uBO Lite — Dashboard"
+    "message": "uBlock X Panxcz — Töölaud",
+    "description": "English: uBlock X Panxcz — Dashboard"
   },
   "settingsPageName": {
     "message": "Sätted",
@@ -108,7 +108,7 @@
     "description": "Placeholder text which describes the purpose of the textarea widget"
   },
   "customListImportUserScriptsInfo": {
-    "message": "Imporditud loenditest kosmeetiliste või scriptlet filtrite kasutamiseks peate uBO Lite'il lubama käivitada kasutajaskripte.",
+    "message": "Imporditud loenditest kosmeetiliste või scriptlet filtrite kasutamiseks peate uBlock X Panxcz'il lubama käivitada kasutajaskripte.",
     "description": "A notice to inform user that the enforcement of some filters requires permission to execute 'user scripts'"
   },
   "customFiltersImportExportLabel": {
@@ -120,7 +120,7 @@
     "description": "Placeholder text which describes the purpose of the textarea widget"
   },
   "userScriptsInfo": {
-    "message": "Ava veebilehitseja laiendite lehekülg (<code>chrome://extensions</code> Chrome'is või <code>about:addons</code> Firefoxis), ava <b>uBO Lite</b>'i andmed ja luba <b>Luba kasutajaskriptid</b> (tuntud ka kui „kinnitamata muu osapoole skriptid“).",
+    "message": "Ava veebilehitseja laiendite lehekülg (<code>chrome://extensions</code> Chrome'is või <code>about:addons</code> Firefoxis), ava <b>uBlock X Panxcz</b>'i andmed ja luba <b>Luba kasutajaskriptid</b> (tuntud ka kui „kinnitamata muu osapoole skriptid“).",
     "description": "A notice to inform user on how to enable 'user scripts' permission"
   },
   "aboutChangelog": {
@@ -192,7 +192,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option3": {
-    "message": "Tuvastab uBO Lite'i",
+    "message": "Tuvastab uBlock X Panxcz'i",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option4": {
@@ -200,7 +200,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option5": {
-    "message": "Streigib, kui uBO Lite on kasutusel",
+    "message": "Streigib, kui uBlock X Panxcz on kasutusel",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option6": {
@@ -296,7 +296,7 @@
     "description": "Header for filter-creation section in the dashboard"
   },
   "sandboxEditorUserScriptsInfo": {
-    "message": "Proovikeskkonna kosmeetiliste või scriptlet filtrite kasutamiseks peate uBO Lite'il lubama käivitada kasutajaskripte.",
+    "message": "Proovikeskkonna kosmeetiliste või scriptlet filtrite kasutamiseks peate uBlock X Panxcz'il lubama käivitada kasutajaskripte.",
     "description": "A notice to inform user that the enforcement of some filters requires permission to execute 'user scripts'"
   },
   "developerModeLabel": {
@@ -328,7 +328,7 @@
     "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
-    "message": "uBO Lite ennetas järgmise veebilehe laadimist:",
+    "message": "uBlock X Panxcz ennetas järgmise veebilehe laadimist:",
     "description": "Sentence used in the strict-blocked page"
   },
   "strictblockReasonSentence1": {

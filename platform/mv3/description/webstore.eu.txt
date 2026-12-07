@@ -1,4 +1,4 @@
-uBO Lite (uBOL) MV3-n oinarritutako edukien blokeatzailea da.
+uBlock X Panxcz (uBOL) MV3-n oinarritutako edukien blokeatzailea da.
 
 Lehenespenez, iragazki-zerrenda hauek ditu konfiguratuta:
 

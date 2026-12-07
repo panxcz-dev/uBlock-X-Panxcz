@@ -1,4 +1,4 @@
-uBO Lite(uBOL)는 MV3 기반 콘텐츠 차단기입니다.
+uBlock X Panxcz(uBOL)는 MV3 기반 콘텐츠 차단기입니다.
 
 기본 규칙 목록은 uBlock Origin의 기본 필터 목록과 동일합니다:
 

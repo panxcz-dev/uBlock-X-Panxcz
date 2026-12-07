@@ -1,4 +1,4 @@
-uBO Lite (uBOL) on MV3-pohjainen sisällönestotyökalu.
+uBlock X Panxcz (uBOL) on MV3-pohjainen sisällönestotyökalu.
 
 Oletusarvoiset sääntömääritykset vastaavat uBlock Origin -laajennuksen oletuksia:
 

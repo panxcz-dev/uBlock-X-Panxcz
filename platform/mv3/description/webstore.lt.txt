@@ -1,4 +1,4 @@
-uBO Lite (uBOL) yra MV3 pagrindu veikiantis turinio blokatorius.
+uBlock X Panxcz (uBOL) yra MV3 pagrindu veikiantis turinio blokatorius.
 
 Numatytasis taisyklių rinkinys atitinka uBlock Origin numatytąjį filtrų rinkinį:
 

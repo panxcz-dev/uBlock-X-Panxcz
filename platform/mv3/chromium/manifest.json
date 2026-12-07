@@ -7,7 +7,7 @@
     },
     "default_popup": "popup.html"
   },
-  "author": "Raymond Hill",
+  "author": "Raymond Hill; unofficial fork maintained by Panxcz",
   "background": {
       "service_worker": "/js/background.js",
       "type": "module"
@@ -50,11 +50,12 @@
     "unlimitedStorage",
     "userScripts"
   ],
-  "short_name": "uBO Lite",
+  "short_name": "uBlock X Panxcz",
   "storage": {
     "managed_schema": "managed_storage.json"
   },
-  "version": "1.0",
+  "version": "1.0.0.1",
+  "version_name": "uBlock X Panxcz 1.0.0",
   "web_accessible_resources": [
     {
       "resources": [

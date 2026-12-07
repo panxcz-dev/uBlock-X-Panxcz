@@ -1,4 +1,4 @@
-uBO Lite (uBOL) MV3 əsaslı məzmun bloklayıcısıdır.
+uBlock X Panxcz (uBOL) MV3 əsaslı məzmun bloklayıcısıdır.
 
 Defolt qaydalar dəsti uBlock Origin-in defolt filtr dəstinə uyğundur:
 

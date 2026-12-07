@@ -36,6 +36,8 @@ import {
 export async function backupToObject(currentConfig) {
     const out = {};
     const manifest = runtime.getManifest();
+    out.fork = 'uBlock X Panxcz';
+    out.forkVersion = manifest.version_name ?? manifest.versionName ?? '';
     out.version = manifest.versionName ?? manifest.version;
     const [
         defaultConfig,
@@ -83,6 +85,13 @@ export async function backupToObject(currentConfig) {
     const dnrRules = await localRead('userDnrRules');
     if ( typeof dnrRules === 'string' && dnrRules.length !== 0 ) {
         out.dnrRules = dnrRules.split(/\n+/);
+    }
+    const siteSwitches = await localRead('panxczSiteSwitches');
+    if (
+        siteSwitches instanceof Object &&
+        Object.keys(siteSwitches).length !== 0
+    ) {
+        out.siteSwitches = siteSwitches;
     }
     return out;
 }
@@ -211,5 +220,16 @@ export async function restoreFromObject(targetConfig) {
         await localRemove('userDnrRules');
     }
     await sendMessage({ what: 'updateUserDnrRules' });
+
+    const siteSwitches = targetConfig.siteSwitches;
+    if (
+        siteSwitches instanceof Object &&
+        Object.keys(siteSwitches).length !== 0
+    ) {
+        await localWrite('panxczSiteSwitches', siteSwitches);
+    } else {
+        await localRemove('panxczSiteSwitches');
+    }
+    await sendMessage({ what: 'restoreSiteSwitches' });
 
 }

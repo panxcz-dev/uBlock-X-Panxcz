@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "uBlock Origin Lite",
+    "message": "uBlock X Panxcz",
     "description": "extension name."
   },
   "extShortDesc": {
@@ -12,8 +12,8 @@
     "description": "Appears aside each filter list in the _3rd-party filters_ pane"
   },
   "dashboardName": {
-    "message": "uBO Lite — Panou de control",
-    "description": "English: uBO Lite — Dashboard"
+    "message": "uBlock X Panxcz — Panou de control",
+    "description": "English: uBlock X Panxcz — Dashboard"
   },
   "settingsPageName": {
     "message": "Opțiuni",
@@ -108,7 +108,7 @@
     "description": "Placeholder text which describes the purpose of the textarea widget"
   },
   "customListImportUserScriptsInfo": {
-    "message": "To enforce cosmetic or scriptlet filters from imported lists, you must grant uBO Lite permission to run user scripts.",
+    "message": "To enforce cosmetic or scriptlet filters from imported lists, you must grant uBlock X Panxcz permission to run user scripts.",
     "description": "A notice to inform user that the enforcement of some filters requires permission to execute 'user scripts'"
   },
   "customFiltersImportExportLabel": {
@@ -120,7 +120,7 @@
     "description": "Placeholder text which describes the purpose of the textarea widget"
   },
   "userScriptsInfo": {
-    "message": "Deschide pagina de extensii a browserului tău (<code>chrome://extensions</code> în Chrome sau <code>about:addons</code> în Firefox), deschide detaliile uBO Lite și activează opțiunea <b>Permite scripturile de utilizator</b> (numite și „scripturi de la terți neverificate”).",
+    "message": "Deschide pagina de extensii a browserului tău (<code>chrome://extensions</code> în Chrome sau <code>about:addons</code> în Firefox), deschide detaliile uBlock X Panxcz și activează opțiunea <b>Permite scripturile de utilizator</b> (numite și „scripturi de la terți neverificate”).",
     "description": "A notice to inform user on how to enable 'user scripts' permission"
   },
   "aboutChangelog": {
@@ -192,7 +192,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option3": {
-    "message": "Detectează uBO Lite",
+    "message": "Detectează uBlock X Panxcz",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option4": {
@@ -200,7 +200,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option5": {
-    "message": "Defecțiuni atunci când uBO Lite este activat",
+    "message": "Defecțiuni atunci când uBlock X Panxcz este activat",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option6": {
@@ -296,7 +296,7 @@
     "description": "Header for filter-creation section in the dashboard"
   },
   "sandboxEditorUserScriptsInfo": {
-    "message": "To enforce cosmetic or scriptlet filters from the sandbox, you must grant uBO Lite permission to run user scripts.",
+    "message": "To enforce cosmetic or scriptlet filters from the sandbox, you must grant uBlock X Panxcz permission to run user scripts.",
     "description": "A notice to inform user that the enforcement of some filters requires permission to execute 'user scripts'"
   },
   "developerModeLabel": {
@@ -328,7 +328,7 @@
     "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
-    "message": "uBO Lite a împiedicat încărcarea următoarei pagini:",
+    "message": "uBlock X Panxcz a împiedicat încărcarea următoarei pagini:",
     "description": "Sentence used in the strict-blocked page"
   },
   "strictblockReasonSentence1": {

@@ -1,4 +1,4 @@
-uBO Lite (uBOL) — uz MV3 balstīts satura aizturētājs.
+uBlock X Panxcz (uBOL) — uz MV3 balstīts satura aizturētājs.
 
 Noklusējuma nosacījumu kopa atbilst uBock Origin noklusējuma atsijāšanas kopai:
 

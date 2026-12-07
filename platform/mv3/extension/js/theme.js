@@ -23,13 +23,13 @@ import { dom } from './dom.js';
 
 /******************************************************************************/
 
+// uBlock X Panxcz: the fork ships with an OLED dark-blue theme by default.
+// The upstream light theme is intentionally not selected here; the palette
+// override lives in css/panxcz-theme.css.
 {
-    const mql = self.matchMedia('(prefers-color-scheme: dark)');
-    const theme = mql instanceof Object && mql.matches === true
-        ? 'dark'
-        : 'light';
-    dom.cl.toggle(dom.html, 'dark', theme === 'dark');
-    dom.cl.toggle(dom.html, 'light', theme !== 'dark');
+    dom.cl.add(dom.html, 'dark');
+    dom.cl.remove(dom.html, 'light');
+    dom.html.style.colorScheme = 'dark';
 }
 
 {

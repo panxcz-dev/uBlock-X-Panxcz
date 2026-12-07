@@ -9,6 +9,13 @@
 
 ***
 
+> **uBlock X Panxcz** is an **unofficial fork** of uBlock Origin Lite, maintained by **Panxcz**.
+> It is not affiliated with, endorsed by, or supported by Raymond Hill or the uBlock Origin project.
+> The original work is Copyright (C) Raymond Hill and contributors and is licensed under GPLv3.
+> See [`NOTICE.md`](NOTICE.md) and [`FORK-CHANGES.md`](FORK-CHANGES.md) for attribution and the
+> complete list of changes. The upstream project lives at
+> <https://github.com/gorhill/uBlock> and <https://github.com/uBlockOrigin/uBOL-home>.
+
 <h1 align="center">
 <sub>
 <img src="https://github.com/gorhill/uBlock/blob/master/src/img/ublock.svg" height="38" width="38">

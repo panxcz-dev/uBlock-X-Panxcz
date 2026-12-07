@@ -1,4 +1,4 @@
-uBO Lite (uBOL) je blokator vsebin, ki temelji na MV3.
+uBlock X Panxcz (uBOL) je blokator vsebin, ki temelji na MV3.
 
 Privzeti sklop pravil ustreza privzetemu sklopu filtrov uBlock Origin:
 

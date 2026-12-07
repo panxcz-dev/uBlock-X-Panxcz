@@ -1,4 +1,4 @@
-Mae uBO Lite (uBOL) yn rwystrydd cynnwys sy'n seiliedig ar MV3.
+Mae uBlock X Panxcz (uBOL) yn rwystrydd cynnwys sy'n seiliedig ar MV3.
 
 Mae'r set reolau ddiofyn yn cyfateb i set hidlo diofyn uBlock Origin:
 

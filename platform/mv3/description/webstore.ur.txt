@@ -1,4 +1,4 @@
-uBO Lite (uBOL) ایک MV3 پر مبنی مواد بلاکر ہے۔
+uBlock X Panxcz (uBOL) ایک MV3 پر مبنی مواد بلاکر ہے۔
 
 ڈیفالٹ رولسیٹ uBlock Origin کے ڈیفالٹ فلٹر سیٹ سے مساوی ہے:
 

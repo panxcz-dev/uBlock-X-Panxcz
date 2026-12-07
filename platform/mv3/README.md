@@ -1,4 +1,4 @@
-# How to build MV3 uBO Lite
+# How to build MV3 uBlock X Panxcz (unofficial fork of uBlock Origin Lite)
 
 Instructions for reviewers.
 
@@ -10,7 +10,7 @@ The following assumes a linux environment.
 4. `git submodule init`
 5. `git submodule update`
 9. `make mv3-[platform]`, where `[platform]` is either `chromium`, `edge`, `firefox`, or `safari`
-10. This will fully build uBO Lite, and during the process filter lists will be downloaded from their respective remote servers
+10. This will fully build uBlock X Panxcz (the MV3 codebase inherited from uBO Lite), and during the process filter lists will be downloaded from their respective remote servers
 
 Upon completion of the script, the resulting extension package will become present in:
 

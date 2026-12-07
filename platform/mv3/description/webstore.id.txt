@@ -1,4 +1,4 @@
-uBO Lite (uBOL) adalah pemblokir konten berbasis MV3.
+uBlock X Panxcz (uBOL) adalah pemblokir konten berbasis MV3.
 
 Kumpulan aturan bawaan sesuai dengan kumpulan penyaringan bawaan uBlock Origin:
 

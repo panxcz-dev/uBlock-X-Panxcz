@@ -127,6 +127,24 @@ import {
 } from './alarms.js';
 
 import {
+    cancelAllPauses,
+    cancelPause,
+    getPauseState,
+    getPauseStates,
+    handlePauseAlarm,
+    pauseFiltering,
+    restorePauses,
+    resumeAllPauses,
+    resumeFiltering,
+} from './pause-manager.js';
+
+import {
+    getSiteSwitches,
+    restoreSiteSwitches,
+    setSiteSwitch,
+} from './site-switches.js';
+
+import {
     registerUserScripts,
     updateCompiledFilters,
 } from './compiled-filters.js';
@@ -515,11 +533,15 @@ async function onMessage(request, sender) {
         return setDeveloperMode(request.state);
 
     case 'popupPanelData': {
+        // Resolve an expired pause first so the filtering level reported below
+        // is the restored level, not the temporary "no filtering" level.
+        const pause = await getPauseState(request.hostname);
         const results = await Promise.all([
             hasBroadHostPermissions(),
             getFilteringMode(request.hostname),
             adminReadEx('disabledFeatures'),
             hasCustomFilters(request.hostname),
+            getSiteSwitches(request.hostname),
         ]);
         return {
             hasOmnipotence: results[0],
@@ -529,6 +551,8 @@ async function onMessage(request, sender) {
             developerMode: rulesetConfig.developerMode,
             disabledFeatures: results[2],
             hasCustomFilters: results[3],
+            switches: results[4],
+            pause,
         };
     }
 
@@ -540,12 +564,55 @@ async function onMessage(request, sender) {
         return gotoURL(request.url, request.type);
 
     case 'setFilteringMode': {
+        // An explicit mode change supersedes a running pause. Do not restore
+        // the old mode afterwards, otherwise the alarm would overwrite what
+        // the user just chose.
+        await cancelPause(request.hostname);
         const beforeLevel = await getFilteringMode(request.hostname);
         if ( request.level === beforeLevel ) { return beforeLevel; }
         const afterLevel = await setFilteringMode(request.hostname, request.level);
         await Promise.all([ registerContentScripts(), registerUserScripts() ]);
         return afterLevel;
     }
+
+    case 'pauseFiltering': {
+        const state = await pauseFiltering(request.hostname, request.minutes);
+        if ( state === undefined ) { return; }
+        await Promise.all([ registerContentScripts(), registerUserScripts() ]);
+        return state;
+    }
+
+    case 'resumeFiltering': {
+        await resumeFiltering(request.hostname);
+        await Promise.all([ registerContentScripts(), registerUserScripts() ]);
+        return { level: await getFilteringMode(request.hostname) };
+    }
+
+    case 'getPauseState':
+        return getPauseState(request.hostname);
+
+    case 'getPauseStates':
+        return getPauseStates();
+
+    case 'resumeAllPauses': {
+        await resumeAllPauses();
+        await Promise.all([ registerContentScripts(), registerUserScripts() ]);
+        return getPauseStates();
+    }
+
+    case 'getSiteSwitches':
+        return getSiteSwitches(request.hostname);
+
+    case 'setSiteSwitch':
+        return setSiteSwitch(
+            request.hostname,
+            request.key,
+            request.enabled === true
+        );
+
+    case 'restoreSiteSwitches':
+        await restoreSiteSwitches();
+        return;
 
     case 'setPendingFilteringMode':
         pendingPermissionRequest = request;
@@ -556,6 +623,7 @@ async function onMessage(request, sender) {
     }
 
     case 'setDefaultFilteringMode': {
+        await cancelPause('all-urls');
         const beforeLevel = await getDefaultFilteringMode();
         const afterLevel = await setDefaultFilteringMode(request.level);
         if ( afterLevel !== beforeLevel ) {
@@ -568,6 +636,7 @@ async function onMessage(request, sender) {
         return getFilteringModeDetails(true);
 
     case 'setFilteringModeDetails': {
+        await cancelAllPauses();
         await setFilteringModeDetails(request.modes);
         await Promise.all([ registerContentScripts(), registerUserScripts() ]);
         const defaultFilteringMode = await getDefaultFilteringMode();
@@ -854,6 +923,13 @@ async function start() {
         await registerContentScripts();
     }
 
+    const pausesRestored = await restorePauses();
+    if ( pausesRestored ) {
+        await Promise.all([ registerContentScripts(), registerUserScripts() ]);
+    }
+
+    await restoreSiteSwitches();
+
     toggleDeveloperMode(rulesetConfig.developerMode);
 }
 
@@ -913,6 +989,12 @@ browser.commands.onCommand.addListener((...args) => {
 });
 
 browser.alarms.onAlarm.addListener(alarm => {
+    if ( alarm.name.startsWith('panxczPause:') ) {
+        isFullyInitialized.then(( ) => {
+            handlePauseAlarm(alarm.name);
+        });
+        return;
+    }
     if ( alarm.name !== 'deferredJobs' ) { return; }
     isFullyInitialized.then(( ) => {
         if ( process.wakeupRun === false && process.firstAlarm !== true ) {

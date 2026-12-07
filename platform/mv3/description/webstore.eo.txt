@@ -1,4 +1,4 @@
-uBO Lite (uBOL) estas per-MV3 reklamoblokilo.
+uBlock X Panxcz (uBOL) estas per-MV3 reklamoblokilo.
 
 La norma regularo kongruas kun la sama de uBlock Origin:
 
